@@ -234,6 +234,13 @@ export const workData = [
 export const projectsData = [
   {
     type: "WEB-APP",
+    title: "Rajkaran Travels",
+    image: "rajkaran-travels",
+    link: "https://www.rajkarantravels.com/",
+    source: null,
+  },
+  {
+    type: "WEB-APP",
     title: "Movie Magnet",
     image: "movie-magnet",
     link: "https://movie-magnet-jade.vercel.app/",

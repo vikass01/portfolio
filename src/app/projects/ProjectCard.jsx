@@ -18,7 +18,19 @@ const ProjectCard = (props) => {
             fontFamily:"Righteous"
           }}
         >
-          {title}
+          {link ? (
+            <Link
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              color="inherit"
+              textDecoration="none"
+            >
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
         </Text>
         <Card
             onMouseEnter={() => setShowHover(true)}
@@ -29,8 +41,8 @@ const ProjectCard = (props) => {
           >
             <Image
               objectFit="cover"
-              src={`images/${image}.png`}
-              alt="project-img"
+              src={`/images/${image}.png`}
+              alt={title}
               height="13rem"
             />
             <Flex
@@ -47,12 +59,16 @@ const ProjectCard = (props) => {
             fontSize="2.5rem"
           >
             {
-              link !==null ?
-              <Link href={link} target="_blank" mr={3}><Icon as={FaLink} _hover={linkHover}/></Link>
+              link ?
+              <Link href={link} target="_blank" rel="noopener noreferrer" mr={3}><Icon as={FaLink} _hover={linkHover}/></Link>
               :
               null
             }
-            <Link href={source} target="_blank" mr={1}><Icon as={FaGithub} _hover={linkHover}/></Link>
+            {source ? (
+              <Link href={source} target="_blank" mr={1}>
+                <Icon as={FaGithub} _hover={linkHover}/>
+              </Link>
+            ) : null}
           </Flex>
           </Card>
       </ScaleFade>
